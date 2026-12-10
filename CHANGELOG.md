@@ -16,6 +16,16 @@
 - 工作台（Agent 工作台 / GitHub 同步看板）里已录入的 `v0.9.1`~`v0.9.3`
   同步记录同样属于历史留痕，不自动追改；如需对齐请单独补更新块。
 
+## [v0.16.1] - 2026-12-10
+
+机器层升级：接入 repo-kit 2.10.0 / 单项目规范 3.0.0，不改实验内容。
+
+- `schema/kit.lock.json`：`version` 2.7.0 → **2.10.0**，`spec_version` 2.1.3 → **3.0.0**
+- `schema/taxonomy.json`：词表 `version` 同步 2.7.0 → 2.10.0（否则 `audit-spec` 报 `skew`）
+- 重装 `check_repo.py` / `generate.py` / `frontmatter.schema.json`；schema 仅新增 6 个**可选**字段（covers / legacy_ref / scope / silence / symptoms / triggers），`required` 无变化，存量页面不受影响
+- 重生成产物：`AGENTS.md` 尾行「词表版本」2.7.0 → 2.10.0，其余内容不变
+- 验收：`REPO CHECK: PASS`（ERROR=0 / WARN=0）· `GENERATE CHECK: PASS` · `KIT LOCK: PASS (v2.10.0, spec=3.0.0)` · `audit-spec` → `current` 且 `flags` 空
+
 ## [v0.16.0] - 2026-12-10
 
 ### 新增
