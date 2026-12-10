@@ -79,4 +79,15 @@
 
 ---
 
+### 问题：MediaRecorder 导出的「60fps」视频实际是慢动作，时长被拉长约 3 倍
+
+**TL;DR**：MediaRecorder 按**帧进入轨道的真实墙钟间隔**打时间戳，`requestFrame()` 只决定「何时取帧」，不能指定帧时间戳。渲染一帧的耗时超过帧间隔时，视频就被拉长；要帧率与时长精确，改用 WebCodecs（`VideoEncoder`）按帧号累加时间戳，再用 muxer 封装。
+
+- 问题：冲击波实验导出「1920×1920 / 60fps / 96 帧」，脚本按帧数算出 1.6 秒，播放器解码出的真实时长却是 **4.62 秒**，动画像慢放；设 120fps 更糟（墙钟 4.1 秒、真实时长同样被撑大）。
+- 根因：MediaRecorder 面向实时流，时间基准取帧写入轨道的实际时刻。1920² 下单帧「渲染 + requestFrame」远超 1/60 秒，帧间隔被真实耗时撑大，标称帧率形同虚设。`captureStream(0)` 只是手动触发取帧，不改变时间戳来源。
+- 解决：改为 `VideoEncoder` 逐帧编码，`new VideoFrame(canvas, {timestamp: i * 1e6 / fps, duration: 1e6 / fps})`，时间戳与渲染耗时完全解耦；用 webm-muxer 的 `ArrayBufferTarget` 封装，首帧 `keyFrame:true`，`flush()` 后 `finalize()` 取 buffer。实测 60fps/512 墙钟 0.9 秒、真实 **1.583 秒**；120fps/1920 共 192 帧、真实 **1.591 秒**。
+- 预防：① 导出后必须用播放器读 `video.duration` 验收，别把状态栏「总帧数 ÷ 帧率」的标称值当真实时长；② 需要精确帧率 / 时长的定帧动画一律走 WebCodecs，MediaRecorder 只适合真实时录制；③ 编码器用 `VideoEncoder.isConfigSupported()` 异步探测 vp09 → vp8 回退，别硬编码一种 codec。
+
+---
+
 > 生长式规则：README 超 150 行拆 docs/使用指南.md、docs/API.md；本文件超 200 行拆 docs/架构.md、docs/问题记录/。`AGENTS.md` 是生成文件，不再按词数手拆 `rules/*.md`，规则增删一律改 `schema/agents.template.md` 后重生成；新增 docs 页要按 `docs/_template.md` 补齐 frontmatter 并纳入机器层校验。
