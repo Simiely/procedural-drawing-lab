@@ -1,6 +1,6 @@
 # AGENTS.md · 项目规则
 
-> 📌 **文档基线**：2026-11-16（v0.15.1，commit `8d59cfe`）升级 repo-kit 2.5.3 / 规范 2.1.2；四件套补齐扫描
+> 📌 **文档基线**：2026-12-10（v0.16.0，commit `599c28d`）新增粒子动势实验「冲击波爆炸」；关键坑补充 WebCodecs 精确帧率导出
 > **新增实验或变更规则基线时，请更新此行**（新日期 + 新版本 + 新 commit hash），并在 CHANGELOG 追加版本；纯维护修复不推进基线、不发版本
 >
 > 生成文件，勿手改。改规则请改 `schema/agents.template.md`，再运行 `python tools/repo-kit/generate.py --root . --write`。

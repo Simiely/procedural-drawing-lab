@@ -1,6 +1,6 @@
 # AGENTS.md · 项目规则
 
-> 📌 **文档基线**：2026-11-16（v0.15.1，commit `8d59cfe`）升级 repo-kit 2.5.3 / 规范 2.1.2；四件套补齐扫描
+> 📌 **文档基线**：2026-12-10（v0.16.0，commit `599c28d`）新增粒子动势实验「冲击波爆炸」；关键坑补充 WebCodecs 精确帧率导出
 > **新增实验或变更规则基线时，请更新此行**（新日期 + 新版本 + 新 commit hash），并在 CHANGELOG 追加版本；纯维护修复不推进基线、不发版本
 >
 > 生成文件，勿手改。改规则请改 `schema/agents.template.md`，再运行 `python tools/repo-kit/generate.py --root . --write`。
@@ -14,6 +14,7 @@
 - Canvas 要按 `devicePixelRatio` 设置实际尺寸并 `setTransform(DPR,0,0,DPR,0,0)`，避免高分屏模糊
 - **静态单帧渲染时透明度别设太低**（如 globalAlpha<0.1 且画一次就停 → 黑板一片看不见）；轨迹类效果普通透明度 0.2~0.35 即可
 - 每个实验自包含，**不**引用其他实验脚本，保障"单文件打开即用"
+- **需要精确帧率 / 时长的导出用 WebCodecs（`VideoEncoder` + muxer），别用 MediaRecorder**：后者按帧写入轨道的真实墙钟间隔打时间戳，渲染慢于帧间隔时视频会变成慢动作（实测标称 60fps 的视频真实时长 4.62 秒 ≈ 3 倍）；WebCodecs 的帧时间戳按帧号累加，与渲染耗时无关。详见 DEVELOPMENT.md
 - **视频导出**走 `canvas.captureStream()` + `MediaRecorder`：导出期间必须保持标签页在前台（后台标签页 rAF 被节流会丢帧）；分辨率/帧率过高易掉帧，导出失败先降这两项
 - 导出循环视频时，**`recorder.stop()` 之前不要长等**：录制器仍在跑，会把末帧的静止画面一并录进尾部，循环回接时明显停顿。末帧用 `stream.getVideoTracks()[0].requestFrame()` 推流，只等一个帧间隔即可（实测尾段由 ~300ms 压到 ~20ms）
 - 循环视频的时长要按**实际录制**算，别用「总帧数 ÷ 帧率」当实际时长展示——那个是标称值，会少报
