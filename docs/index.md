@@ -1,7 +1,7 @@
 ---
 id: docs.index
 title: "文档索引"
-summary: "procedural-drawing-lab 的文档入口：实验清单、目录规范、规则与开发说明。"
+summary: "procedural-drawing-lab 的文档入口：实验清单、目录规范、问题记录、规则与开发说明。"
 type: reference
 kind: index
 status: active
@@ -9,7 +9,7 @@ owner: "@simiely"
 topics: [canvas, animation]
 source_type: doc
 source: README.md
-last_reviewed: 2026-11-13
+last_reviewed: 2026-12-10
 related: []
 ---
 # 文档索引
@@ -31,3 +31,7 @@ related: []
 - 品牌动效
 
 新增实验时按 README 的「目录规范」建目录，并登记到 README 实验清单与 AGENTS 目录表。
+
+## 问题记录
+
+- [MediaRecorder 导出慢动作 · 改用 WebCodecs](问题记录/media-recorder-slowmo.md)：canvas 定帧导出的帧率与时长为什么不可信，以及正确做法

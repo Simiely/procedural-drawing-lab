@@ -12,4 +12,8 @@
 
 ### reference
 
-- [文档索引](./docs/index.md) — procedural-drawing-lab 的文档入口：实验清单、目录规范、规则与开发说明。
+- [文档索引](./docs/index.md) — procedural-drawing-lab 的文档入口：实验清单、目录规范、问题记录、规则与开发说明。
+
+## Pitfalls
+
+- [MediaRecorder 录 canvas 时标称帧率不等于实际帧率，视频被拉成慢动作](./docs/问题记录/media-recorder-slowmo.md) — 用 MediaRecorder 导出 canvas 动画时，帧时间戳取真实写入间隔，渲染慢于帧间隔就会得到慢动作视频——需要精确帧率与时长时应改走 WebCodecs。

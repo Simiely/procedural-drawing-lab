@@ -16,6 +16,19 @@
 - 工作台（Agent 工作台 / GitHub 同步看板）里已录入的 `v0.9.1`~`v0.9.3`
   同步记录同样属于历史留痕，不自动追改；如需对齐请单独补更新块。
 
+## [v0.16.3] - 2026-12-10
+
+坑库对齐（规范 3.0）：把导出链路的坑从 DEVELOPMENT.md 正文提升为可检索、可计数的坑页。
+
+### 新增
+- `docs/问题记录/media-recorder-slowmo.md`：`kind: pitfall`，补齐 8 个必填字段（summary / symptom / cause / detect / avoid / recover / applies_to / severity）+ `scope: general`、`triggers`、`confidence: high`
+- `metrics/pitfalls.json`：该坑的曝光 / 采纳 / 事故 / 误报计数初值
+- `docs/index.md` 新增「问题记录」入口并挂入链（消除 ORPHAN 告警）
+
+### 变更
+- `docs/_generated/pitfalls.md` 由生成器重建，踩坑索引首次出现真实条目
+- 验收：`REPO CHECK: PASS`（ERROR=0 / **WARN=0**）· `GENERATE CHECK: PASS (pages=2)`
+
 ## [v0.16.2] - 2026-12-10
 
 契约补全：接入 A 档真源检查与实验一致性自检，CI 升到 monorepo 模板标准。不改实验内容。

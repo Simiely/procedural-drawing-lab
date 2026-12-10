@@ -59,6 +59,6 @@
 
 ## 当前规模
 
-- 页面：1（critical=0）
-- 按 type：reference=1
+- 页面：2（critical=0）
+- 按 type：how-to=1, reference=1
 - 词表版本：2.10.0

@@ -19,3 +19,5 @@ related: []
 
 | 目标 id / 技能 | 来源 id | 关系 | 来源页面 |
 |---|---|---|---|
+| `docs.index` | [MediaRecorder 录 canvas 时标称帧率不等于实际帧率，视频被拉成慢动作](../问题记录/media-recorder-slowmo.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/问题记录/media-recorder-slowmo.md` |
+| `docs.index` | [MediaRecorder 录 canvas 时标称帧率不等于实际帧率，视频被拉成慢动作](../问题记录/media-recorder-slowmo.md) | see-also | `docs/问题记录/media-recorder-slowmo.md` |
