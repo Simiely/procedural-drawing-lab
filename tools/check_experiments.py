@@ -6,7 +6,7 @@
 2. 每个实验在 index.html 有卡片、在 README.md 索引表有一行
 3. 每张截图都有对应实验（无孤儿图）
 4. index.html 卡片引用的截图真实存在
-5. 截图尺寸统一 1100×760（历史遗留见 SIZE_EXCEPTIONS，仅提示不阻塞）
+5. 截图尺寸统一 1100×760（无豁免；历史截图已全部统一）
 
 无第三方依赖，CI 与本地同一份脚本。
 """
@@ -19,8 +19,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOT_SIZE = (1100, 760)
-# 接入本检查之前的历史截图，尺寸待统一；新实验不再豁免。
-SIZE_EXCEPTIONS = {"snowflake", "star-spikes"}
 
 
 def png_size(path: Path) -> tuple[int, int] | None:
@@ -32,7 +30,6 @@ def png_size(path: Path) -> tuple[int, int] | None:
 
 def main() -> int:
     errors: list[str] = []
-    warnings: list[str] = []
 
     htmls = sorted(
         p for p in (ROOT / "experiments").glob("*/*.html") if p.parent.name != "_template"
@@ -55,17 +52,13 @@ def main() -> int:
         if slug not in slugs.values():
             errors.append(f"截图无对应实验：screenshots/{slug}.png")
         size = png_size(path)
-        if size != SHOT_SIZE and slug not in SIZE_EXCEPTIONS:
+        if size != SHOT_SIZE:
             errors.append(f"截图尺寸应为 {SHOT_SIZE[0]}×{SHOT_SIZE[1]}，实际 {size}：screenshots/{slug}.png")
-        elif size != SHOT_SIZE:
-            warnings.append(f"历史截图尺寸 {size}，待统一：screenshots/{slug}.png")
 
     for ref in re.findall(r'thumb:"([^"]+)"', index_text):
         if not (ROOT / ref).exists():
             errors.append(f"index 卡片引用了不存在的截图：{ref}")
 
-    for w in warnings:
-        print(f"  WARN  {w}")
     if errors:
         print("EXPERIMENTS CHECK: FAIL")
         for e in errors:
