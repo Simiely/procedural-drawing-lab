@@ -16,6 +16,20 @@
 - 工作台（Agent 工作台 / GitHub 同步看板）里已录入的 `v0.9.1`~`v0.9.3`
   同步记录同样属于历史留痕，不自动追改；如需对齐请单独补更新块。
 
+## [v0.16.2] - 2026-12-10
+
+契约补全：接入 A 档真源检查与实验一致性自检，CI 升到 monorepo 模板标准。不改实验内容。
+
+### 新增
+- `schema/sources.json`：以 `index.html` 的 `EXPERIMENTS` 卡片清单为真源，映射到 `README.md` 索引；开启 `co_change`，改了卡片不同步改 README 直接 `TRUTH_DOCS_NOT_UPDATED` 报错
+- `tools/check_experiments.py`：实验一致性自检——每个实验须有截图 / index 卡片 / README 行，截图须有对应实验、卡片引用的图须存在；截图尺寸 1100×760（`snowflake` / `star-spikes` 两张历史图为已知例外，仅提示）
+- CI 新增 `Experiments consistency` 步骤
+
+### 变更
+- `.github/workflows/repo-check.yml` 对齐上游 `monorepo` 模板：`pull_request.paths` 过滤（补 `experiments/**`、`screenshots/**`、`index.html`）、`fetch-depth: 0`、PR 事件跑 `check_repo --changed-since origin/<base>`、`permissions: contents: read`、`workflow_dispatch`
+- 文档依赖改为 CI 显式安装（`PyYAML` / `markdown-it-py` / `jsonschema`）；删除仓库 `requirements.txt`（本仓无运行依赖，文档依赖不该混装）
+- 验收（含负向）：三闸门 PASS；删截图 / 删 README 行 / 只改 index 不改 README 三种情况均按预期报 ERROR
+
 ## [v0.16.1] - 2026-12-10
 
 机器层升级：接入 repo-kit 2.10.0 / 单项目规范 3.0.0，不改实验内容。

@@ -1,0 +1,15 @@
+{
+  "_comment": "真源映射：index.html 的 EXPERIMENTS 卡片清单是真源，README 索引表是下游文档。改卡片必须同 PR 改 README，由 check_repo --changed-since 的 co_change 检查兜底。",
+  "code": [
+    {
+      "truth": "index.html",
+      "patterns": ["thumb:\"screenshots/([a-z0-9-]+)\\.png\""],
+      "docs": ["README.md"],
+      "token_pattern": "^[a-z][a-z0-9-]+$",
+      "allowlist": [],
+      "co_change": true,
+      "co_change_docs": ["README.md"]
+    }
+  ],
+  "knowledge": []
+}
